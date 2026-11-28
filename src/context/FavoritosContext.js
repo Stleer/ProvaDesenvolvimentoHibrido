@@ -8,15 +8,17 @@ export function FavoritosProvider({ children }) {
   const [favoritos, setFavoritos] = useState([]);
 
   useEffect(() => {
-    AsyncStorage.getItem(CHAVE).then((salvo) => {
-      if (salvo) setFavoritos(JSON.parse(salvo));
-    });
+    AsyncStorage.getItem(CHAVE)
+      .then((salvo) => {
+        if (salvo) setFavoritos(JSON.parse(salvo));
+      })
+      .catch(() => {});
   }, []);
 
   function alternarFavorito(id) {
     setFavoritos((atual) => {
       const novo = atual.includes(id) ? atual.filter((f) => f !== id) : [...atual, id];
-      AsyncStorage.setItem(CHAVE, JSON.stringify(novo));
+      AsyncStorage.setItem(CHAVE, JSON.stringify(novo)).catch(() => {});
       return novo;
     });
   }

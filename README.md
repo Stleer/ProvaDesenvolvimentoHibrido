@@ -28,7 +28,14 @@ Depois abra no navegador (tecla `w`), no emulador Android (tecla `a`) ou no Expo
 
 ## Questao 2 - Avaliacoes no Firebase
 
-- ID do meu projeto Firebase: provahibrido
+- ID do meu projeto Firebase: `provahibrido`
+- Colecao configurada no Firestore: `avaliacoes` (2 documentos de exemplo para `produtoId = 1`, com os campos `produtoId`, `nota` e `comentario`).
+
+## Questao 3 - Credenciais fora do GitHub
+
+- Criado o arquivo `.gitignore` ignorando `src/services/firebaseConfig.js`, `firebaseConfig.js`, `node_modules/`, `.expo/` e `.env*`.
+- Movidas as credenciais do Firebase para `src/services/firebaseConfig.js` (mantido fora do repositorio e do historico de commits, enviado em anexo na tarefa do Teams).
+- Atualizado `src/services/firebase.js` para importar `firebaseConfig` de `./firebaseConfig`.
 
 ## Questao 4 - Problemas escondidos
 
@@ -36,3 +43,10 @@ Depois abra no navegador (tecla `w`), no emulador Android (tecla `a`) ou no Expo
 |---|---|---|---|
 | `src/services/sessao.js` | O token de sessão era salvo com `AsyncStorage`, que no navegador grava os dados em texto puro no `localStorage` sem expiração (e sem criptografia no dispositivo). | Vazamento e sequestro de sessão: qualquer script malicioso (XSS) ou pessoa com acesso ao navegador/dispositivo consegue ler o token e se autenticar como o usuário. | Passei a usar `expo-secure-store` (`SecureStore`) em plataformas nativas e `sessionStorage` na web (limpando qualquer resquício do `localStorage`), evitando persistência insegura. |
 | `src/screens/DetalheScreen.js` | O `setInterval` criado no `useEffect` não possuía função de limpeza (`clearInterval`), acumulando novos intervalos a cada abertura da tela de detalhe mesmo após voltar para a lista. | Vazamento de recursos e conexões (memory/connection leak): requisições de rede duplicadas continuam rodando indefinidamente, gastando dados/bateria e podendo estourar o limite de requisições (rate limit) da API. | Guardei o identificador do `setInterval` e adicionei `return () => { ativo = false; clearInterval(intervalId); }` no `useEffect` para limpar o timer ao sair da tela. |
+
+## Questao 5 - Carregamento e tratamento de erro na lista
+
+| Arquivo | O que foi implementado |
+|---|---|
+| `src/api.js` | Validacao de `!resposta.ok` em `listarProdutos()` e `buscarProduto(id)` para propagar erros HTTP em vez de tentar ler JSON invalido. |
+| `src/screens/ListaScreen.js` | Estados `carregando` e `erro` com exibicao de `"Carregando..."` (`ActivityIndicator`) durante a requisicao e mensagem de erro amigavel com botao **"Tentar novamente"** quando nao houver internet ou a API falhar. |

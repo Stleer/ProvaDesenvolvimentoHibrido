@@ -6,8 +6,8 @@ A equipe saiu e o app nao roda mais.
 
 ## Aluno
 
-- Nome:
-- Matricula:
+- Nome: Natã Loyola Do Nascimento Machado    
+- Matricula: 1250108185
 
 ## Como rodar
 
